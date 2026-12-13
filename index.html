@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمون علوم نهم — فصل ششم | دبیرستان ابوریحان بیرونی</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ink: #2b1a0e;
+    --ink-soft: #7a5c45;
+    --ink-mute: #b09580;
+    --primary: #ea580c;        /* نارنجی اصلی */
+    --primary-dark: #9a3412;   /* نارنجی تیره */
+    --accent: #f59e0b;         /* کهربایی */
+    --blue: #2563eb;           /* آبی حباب */
+    --blue-dark: #1e3a8a;
+    --correct: #10a37f;
+    --wrong: #e5484d;
+    --surface: #ffffff;
+    --surface-2: #fffaf4;
+    --border: #f6e3d0;
+    --border-strong: #f0c9a8;
+    --shadow-sm: 0 1px 3px rgba(120,60,10,.06), 0 4px 12px rgba(120,60,10,.07);
+    --shadow-md: 0 4px 18px rgba(120,60,10,.11);
+    --shadow-lg: 0 20px 50px -12px rgba(120,60,10,.24);
+    --radius: 20px;
+    --radius-sm: 14px;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 28px 16px 90px;
+    font-family: 'Vazirmatn', Tahoma, 'Segoe UI', sans-serif;
+    background:
+      radial-gradient(1200px 600px at 100% -10%, rgba(249,115,22,.14), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(245,158,11,.14), transparent 60%),
+      linear-gradient(180deg, #fff7ed 0%, #fffbf5 100%);
+    color: var(--ink);
+    line-height: 1.85;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  /* =================== سربرگ نارنجی =================== */
+  header {
+    position: relative;
+    background: linear-gradient(135deg, #9a3412 0%, #ea580c 45%, #f59e0b 100%);
+    color: #fff;
+    border-radius: 26px;
+    padding: 34px 26px 30px;
+    text-align: center;
+    overflow: hidden;
+    box-shadow:
+      0 24px 50px -16px rgba(154,52,18,.5),
+      inset 0 1px 0 rgba(255,255,255,.22);
+    margin-bottom: 26px;
+  }
+
+  header::before {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(600px 300px at 15% -20%, rgba(255,255,255,.24), transparent 60%),
+      radial-gradient(500px 300px at 110% 130%, rgba(255,255,255,.16), transparent 60%);
+    pointer-events: none;
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,.16) 1px, transparent 1px);
+    background-size: 22px 22px;
+    opacity: .35;
+    mask-image: linear-gradient(180deg, #000, transparent 80%);
+    pointer-events: none;
+  }
+
+  .logo-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px; height: 64px;
+    border-radius: 22px;
+    background: rgba(255,255,255,.18);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,.35);
+    font-size: 32px;
+    margin-bottom: 16px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.3);
+  }
+
+  /* =================== حباب آبی نام دبیرستان =================== */
+  .school-bubble {
+    position: relative;
+    display: inline-block;
+    margin: 0 auto 16px;
+    padding: 10px 30px 11px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 45%, #1e3a8a 100%);
+    border: 1.5px solid rgba(191,219,254,.8);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: .2px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.28);
+    box-shadow:
+      0 14px 30px -10px rgba(37,99,235,.8),
+      0 0 0 5px rgba(96,165,250,.18),
+      inset 0 1px 0 rgba(255,255,255,.5),
+      inset 0 -8px 16px rgba(0,0,0,.22);
+    animation: floatBubble 4s ease-in-out infinite;
+    overflow: hidden;
+  }
+
+  /* انعکاس شیشه‌ای بالای حباب */
+  .school-bubble::before {
+    content: "";
+    position: absolute;
+    top: 4px; left: 10%; right: 10%;
+    height: 42%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+
+  /* نقطه درخشش کوچک */
+  .school-bubble::after {
+    content: "";
+    position: absolute;
+    top: 8px; right: 20px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.9);
+    filter: blur(.5px);
+    pointer-events: none;
+  }
+
+  @keyframes floatBubble {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-3px); }
+  }
+
+  header h1 {
+    position: relative;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0 0 18px;
+    line-height: 1.55;
+    letter-spacing: -.2px;
+    text-shadow: 0 1px 4px rgba(0,0,0,.18);
+  }
+
+  .meta-row {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  /* چیپ‌های نارنجی */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 237, 213, .22);
+    border: 1px solid rgba(255, 224, 178, .5);
+    backdrop-filter: blur(6px);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff7ed;
+  }
+
+  .chip .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ffd9a0;
+    box-shadow: 0 0 8px #ffd9a0;
+  }
+
+  /* =================== نوار پیشرفت نارنجی =================== */
+  .progress-wrap {
+    position: sticky;
+    top: 10px;
+    z-index: 20;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 11px 16px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .progress-label {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: #f8e8d8;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width .35s cubic-bezier(.4,0,.2,1);
+    box-shadow: 0 0 10px rgba(234,88,12,.5);
+  }
+
+  .progress-count {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--primary-dark);
+    min-width: 54px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* =================== کارت سوال =================== */
+  .question {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 22px 22px 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow .3s ease, transform .3s ease, border-color .3s ease;
+    animation: rise .5s cubic-bezier(.21,1.02,.73,1) both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .question:hover { box-shadow: var(--shadow-md); }
+
+  .q-text {
+    font-weight: 700;
+    font-size: 16px;
+    margin: 0 0 16px;
+    color: var(--ink);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    line-height: 1.75;
+  }
+
+  /* شماره سوال نارنجی */
+  .num {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-top: 4px;
+    box-shadow: 0 4px 10px -2px rgba(234,88,12,.5);
+  }
+
+  .option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    margin-bottom: 9px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 15px;
+    background: var(--surface-2);
+    transition: border-color .2s, background .2s, transform .12s, box-shadow .2s;
+    user-select: none;
+  }
+
+  .option:last-child { margin-bottom: 0; }
+  .option:hover { border-color: var(--border-strong); background: #fff3e8; }
+  .option:active { transform: scale(.996); }
+
+  .option input {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid #f0c9a8;
+    background: #fff;
+    cursor: pointer;
+    position: relative;
+    transition: border-color .2s, background .2s;
+    margin: 0;
+  }
+
+  .option input::after {
+    content: "";
+    position: absolute;
+    inset: 3.5px;
+    border-radius: 50%;
+    background: var(--primary);
+    transform: scale(0);
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1);
+  }
+
+  .option input:checked { border-color: var(--primary); }
+  .option input:checked::after { transform: scale(1); }
+
+  .option:has(input:checked) {
+    border-color: var(--primary);
+    background: #fff1e3;
+    box-shadow: 0 0 0 3px rgba(234,88,12,.12);
+    font-weight: 600;
+  }
+
+  .option.correct {
+    border-color: var(--correct);
+    background: #e7f8f2;
+    color: #0a6b52;
+    font-weight: 700;
+    box-shadow: 0 0 0 3px rgba(16,163,127,.12);
+  }
+  .option.correct input { border-color: var(--correct); }
+  .option.correct input::after { background: var(--correct); transform: scale(1); }
+
+  .option.wrong {
+    border-color: var(--wrong);
+    background: #fdecec;
+    color: #a12529;
+    box-shadow: 0 0 0 3px rgba(229,72,77,.12);
+  }
+  .option.wrong input { border-color: var(--wrong); }
+  .option.wrong input::after { background: var(--wrong); transform: scale(1); }
+
+  .badge-icon {
+    margin-right: auto;
+    width: 22px; height: 22px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .option.correct .badge-icon { display: inline-flex; background: var(--correct); }
+  .option.wrong   .badge-icon { display: inline-flex; background: var(--wrong); }
+
+  .question.locked .option { cursor: default; }
+  .question.locked .option:hover { transform: none; }
+
+  /* =================== دکمه نارنجی =================== */
+  .btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 17px;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #9a3412 0%, #ea580c 50%, #f59e0b 100%);
+    background-size: 200% 100%;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 14px 30px -10px rgba(234,88,12,.6);
+    transition: transform .2s, box-shadow .2s, background-position .5s;
+    margin-top: 10px;
+    letter-spacing: .2px;
+    overflow: hidden;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 38px -12px rgba(234,88,12,.72);
+    background-position: 100% 0;
+  }
+  .btn:active { transform: translateY(0) scale(.995); }
+
+  .btn.reset {
+    background: linear-gradient(135deg, #7c5c46 0%, #5c4433 100%);
+    box-shadow: 0 14px 30px -10px rgba(92,68,51,.5);
+    margin-top: 14px;
+  }
+
+  /* =================== نتیجه =================== */
+  #result {
+    display: none;
+    margin-top: 26px;
+    background: var(--surface);
+    border-radius: 24px;
+    padding: 30px 24px 26px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: popIn .5s cubic-bezier(.21,1.02,.73,1);
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(.94) translateY(16px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  #result::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: var(--result-color, var(--primary));
+    transition: background .4s;
+  }
+
+  .score-ring {
+    position: relative;
+    width: 168px; height: 168px;
+    margin: 6px auto 18px;
+  }
+
+  .score-ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+
+  .score-ring .ring-bg {
+    fill: none;
+    stroke: #f8e8d8;
+    stroke-width: 12;
+  }
+
+  .score-ring .ring-fg {
+    fill: none;
+    stroke: var(--result-color, var(--primary));
+    stroke-width: 12;
+    stroke-linecap: round;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 1.3s cubic-bezier(.34,1,.64,1), stroke .4s;
+    filter: drop-shadow(0 4px 10px rgba(234,88,12,.3));
+  }
+
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .score-center .val {
+    font-size: 44px;
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .score-center .unit {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-mute);
+    margin-top: 4px;
+  }
+
+  .result-msg {
+    font-size: 18px;
+    font-weight: 800;
+    margin: 4px 0 14px;
+    color: var(--result-color, var(--primary));
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 18px 0 6px;
+  }
+
+  .stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 8px;
+  }
+
+  .stat .v {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .stat .l {
+    font-size: 11.5px;
+    color: var(--ink-mute);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .stat.ok .v { color: var(--correct); }
+  .stat.no .v { color: var(--wrong); }
+
+  .hint {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+    line-height: 1.9;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--ink-mute);
+    margin-top: 34px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 520px) {
+    body { padding: 16px 10px 70px; }
+    header { padding: 26px 18px 22px; border-radius: 22px; }
+    .logo-badge { width: 54px; height: 54px; font-size: 26px; }
+    .school-bubble { font-size: 14.5px; padding: 8px 20px 9px; }
+    header h1 { font-size: 18px; }
+    .progress-wrap { top: 6px; padding: 9px 12px; }
+    .progress-label { display: none; }
+    .q-text { font-size: 14.5px; }
+    .option { font-size: 14px; padding: 11px 12px; }
+    .score-ring { width: 140px; height: 140px; }
+    .score-center .val { font-size: 36px; }
+    .stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .stat .v { font-size: 17px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="logo-badge">🔬</div>
+    <p class="school-bubble">دبیرستان متوسطه ابوریحان بیرونی</p>
+    <h1>آزمون چهارگزینه‌ای علوم تجربی نهم — فصل ششم</h1>
+    <div class="meta-row">
+      <span class="chip"><span class="dot"></span> زمین‌ساخت ورقه‌ای</span>
+      <span class="chip">📝 ۲۰ سؤال</span>
+      <span class="chip">🎯 هر سؤال ۱ نمره</span>
+    </div>
+  </header>
+
+  <div class="progress-wrap">
+    <span class="progress-label">پیشرفت پاسخ‌دهی</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-count" id="progressCount">۰ / ۲۰</span>
+  </div>
+
+  <form id="quiz"></form>
+
+  <button class="btn" id="submitBtn" type="button">مشاهده نتیجه و تصحیح آزمون</button>
+
+  <div id="result"></div>
+
+  <footer>موفق باشید 🌟 — برای شرکت دوباره، روی دکمه «آزمون مجدد» بزنید.</footer>
+</div>
+
+<script>
+/* ============ بانک ۲۰ سؤالی ============ */
+const questions = [
+  { q: "نخستین خشکی واحد روی زمین چه نام داشت؟",
+    options: ["لورازیا", "گندوانا", "پانگه‌آ", "تتیس"], answer: 2 },
+  { q: "اقیانوسی که در گذشته پانگه‌آ را احاطه کرده بود، چه نام داشت؟",
+    options: ["آرام", "اطلس", "هند", "پانتالاسا"], answer: 3 },
+  { q: "دریایی که بین دو خشکی لورازیا و گندوانا قرار داشت، چه نامیده می‌شود؟",
+    options: ["مدیترانه", "تتیس", "سرخ", "کارائیب"], answer: 1 },
+  { q: "کدام دریاچه، بازمانده دریای تتیس به شمار می‌رود؟",
+    options: ["ارومیه", "وان", "بایکال", "مازندران (خزر)"], answer: 3 },
+  { q: "کدام شواهد، نظریه اتصال قاره‌ها در گذشته را تقویت می‌کند؟",
+    options: ["شباهت آب‌وهوای قاره‌ها", "یکسان بودن جمعیت قاره‌ها",
+              "تشابه فسیل‌ها و سنگ‌ها در قاره‌های مختلف", "یکسان بودن وسعت قاره‌ها"], answer: 2 },
+  { q: "نظریه جابه‌جایی قاره‌ها نخستین بار توسط چه کسی مطرح شد؟",
+    options: ["نیوتن", "داروین", "دموکریت", "آلفرد وگنر"], answer: 3 },
+  { q: "سنگ‌کره بر روی کدام بخش از زمین قرار دارد؟",
+    options: ["هسته داخلی", "خمیرکره", "پوسته اقیانوسی", "هسته خارجی"], answer: 1 },
+  { q: "منظور از نظریه زمین‌ساخت ورقه‌ای چیست؟",
+    options: ["پوسته زمین کاملاً یکپارچه و ثابت است.", "فقط قاره‌ها حرکت می‌کنند.",
+              "سنگ‌کره از ورقه‌هایی تشکیل شده که روی خمیرکره حرکت می‌کنند.",
+              "فقط کف اقیانوس‌ها حرکت می‌کند."], answer: 2 },
+  { q: "بزرگ‌ترین ورقه سنگ‌کره کدام است؟",
+    options: ["ورقه اقیانوس آرام", "ورقه اوراسیا", "ورقه آفریقا", "ورقه آمریکای شمالی"], answer: 0 },
+  { q: "علت اصلی حرکت ورقه‌های سنگ‌کره چیست؟",
+    options: ["نیروی جاذبه ماه", "جریان همرفتی خمیرکره", "وزش بادها", "بارندگی"], answer: 1 },
+  { q: "جریان همرفتی چگونه ایجاد می‌شود؟",
+    options: ["با حرکت مواد سرد به سمت بالا", "با حرکت مواد گرم به سمت بالا و جایگزینی مواد سرد",
+              "با انجماد مواد مذاب", "با افزایش فشار هوا"], answer: 1 },
+  { q: "در بخش‌های عمیق‌تر گوشته، دما و چگالی نسبت به بخش‌های سطحی چگونه است؟",
+    options: ["دما کمتر و چگالی بیشتر", "دما و چگالی هر دو کمتر",
+              "دما بیشتر و چگالی کمتر", "دما و چگالی هر دو بیشتر"], answer: 3 },
+  { q: "ورقه‌های سنگ‌کره نسبت به یکدیگر چند نوع حرکت دارند؟",
+    options: ["دو نوع", "سه نوع", "چهار نوع", "پنج نوع"], answer: 1 },
+  { q: "کدام گزینه جزو انواع حرکت ورقه‌های سنگ‌کره نیست؟",
+    options: ["واگرا", "همگرا", "امتدادلغز", "چرخشی"], answer: 3 },
+  { q: "ورقه اقیانوسی نسبت به ورقه قاره‌ای چه ویژگی‌ای دارد؟",
+    options: ["ضخیم‌تر و کم‌چگال‌تر است.", "ضخامت کمتر، چگالی بیشتر و سن کمتر دارد.",
+              "ضخامت و چگالی یکسانی دارد.", "ضخامت بیشتر و سن کمتر دارد."], answer: 1 },
+  { q: "هنگام برخورد یک ورقه اقیانوسی و یک ورقه قاره‌ای، کدام ورقه به زیر دیگری فرو می‌رود؟",
+    options: ["ورقه قاره‌ای", "هر دو همزمان", "ورقه اقیانوسی", "هیچ‌کدام"], answer: 2 },
+  { q: "علت فرورانش ورقه اقیانوسی در زیر ورقه قاره‌ای چیست؟",
+    options: ["ضخامت کمتر ورقه قاره‌ای", "دمای بیشتر ورقه قاره‌ای",
+              "سرعت بیشتر ورقه قاره‌ای", "چگالی بیشتر ورقه اقیانوسی"], answer: 3 },
+  { q: "در محل ورقه‌های واگرا چه اتفاقی رخ می‌دهد؟",
+    options: ["سنگ‌کره تخریب می‌شود.", "سنگ‌کره جدید تشکیل می‌شود.",
+              "فقط زلزله رخ می‌دهد.", "قاره‌ها ثابت می‌مانند."], answer: 1 },
+  { q: "جوان‌ترین بخش سنگ‌کره در کجا تشکیل می‌شود؟",
+    options: ["مرکز قاره‌ها", "محل جدا شدن دو پوسته اقیانوسی",
+              "محل برخورد دو قاره", "کنار رشته‌کوه‌ها"], answer: 1 },
+  { q: "علت اصلی کمربند لرزه‌خیز اطراف اقیانوس آرام (حلقه آتش) چیست؟",
+    options: ["حرکت جریان‌های اقیانوسی", "فعالیت بادهای موسمی",
+              "برخورد و فرورانش ورقه‌های سنگ‌کره", "تغییرات آب‌وهوایی"], answer: 2 }
+];
+
+/* ============ ابزارها ============ */
+const form        = document.getElementById('quiz');
+const submitBtn   = document.getElementById('submitBtn');
+const resultBox   = document.getElementById('result');
+const progressFill= document.getElementById('progressFill');
+const progressCnt = document.getElementById('progressCount');
+const POINT       = 1;
+
+function toFa(n) {
+  return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+}
+
+/* ============ رندر ============ */
+function render() {
+  form.innerHTML = '';
+  questions.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'question';
+    card.dataset.index = i;
+    card.style.animationDelay = `${Math.min(i * 0.03, 0.6)}s`;
+
+    let html = `<p class="q-text"><span class="num">${toFa(i + 1)}</span><span>${item.q}</span></p>`;
+    item.options.forEach((opt, j) => {
+      html += `
+        <label class="option">
+          <input type="radio" name="q${i}" value="${j}">
+          <span>${opt}</span>
+          <span class="badge-icon"></span>
+        </label>`;
+    });
+    card.innerHTML = html;
+    form.appendChild(card);
+  });
+  updateProgress();
+}
+
+/* ============ پیشرفت ============ */
+function updateProgress() {
+  let answered = 0;
+  questions.forEach((_, i) => {
+    if (form.querySelector(`input[name="q${i}"]:checked`)) answered++;
+  });
+  const pct = (answered / questions.length) * 100;
+  progressFill.style.width = pct + '%';
+  progressCnt.textContent = `${toFa(answered)} / ${toFa(questions.length)}`;
+}
+
+form.addEventListener('change', updateProgress);
+
+/* ============ تصحیح ============ */
+function grade() {
+  let correctCount = 0, unanswered = 0;
+
+  questions.forEach((item, i) => {
+    const card     = form.querySelector(`.question[data-index="${i}"]`);
+    const options  = card.querySelectorAll('.option');
+    const selected = form.querySelector(`input[name="q${i}"]:checked`);
+
+    card.classList.add('locked');
+    options.forEach(o => o.classList.remove('correct', 'wrong'));
+
+    if (!selected) unanswered++;
+
+    options[item.answer].classList.add('correct');
+    options[item.answer].querySelector('.badge-icon').textContent = '✓';
+
+    if (selected) {
+      const chosen = Number(selected.value);
+      if (chosen === item.answer) {
+        correctCount++;
+      } else {
+        options[chosen].classList.add('wrong');
+        options[chosen].querySelector('.badge-icon').textContent = '✕';
+      }
+    }
+    card.querySelectorAll('input').forEach(inp => inp.disabled = true);
+  });
+
+  const score      = correctCount * POINT;
+  const total      = questions.length * POINT;
+  const percentage = Math.round((score / total) * 100);
+
+  let msg, color;
+  if (percentage === 100)    { msg = "عالی! نمره کامل گرفتی 🏆";              color = "#10a37f"; }
+  else if (percentage >= 80) { msg = "خیلی خوب! آفرین 👏";                    color = "#ea580c"; }
+  else if (percentage >= 60) { msg = "قابل قبول است، کمی بیشتر تمرین کن 💪";  color = "#f59e0b"; }
+  else if (percentage >= 40) { msg = "نیاز به مرور بیشتر داری 📚";           color = "#d97706"; }
+  else                       { msg = "فصل ششم را دوباره مطالعه کن ✍️";       color = "#e5484d"; }
+
+  const circumference = 440;
+  const offset = circumference - (percentage / 100) * circumference;
+
+  resultBox.style.setProperty('--result-color', color);
+  resultBox.innerHTML = `
+    <div class="score-ring">
+      <svg viewBox="0 0 160 160">
+        <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+        <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="70"
+                style="stroke:${color}"></circle>
+      </svg>
+      <div class="score-center">
+        <div class="val">${toFa(score)}</div>
+        <div class="unit">از ${toFa(total)}</div>
+      </div>
+    </div>
+    <div class="result-msg">${msg}</div>
+    <div class="stats">
+      <div class="stat ok">
+        <div class="v">${toFa(correctCount)}</div>
+        <div class="l">پاسخ صحیح</div>
+      </div>
+      <div class="stat no">
+        <div class="v">${toFa(questions.length - correctCount - unanswered)}</div>
+        <div class="l">پاسخ غلط</div>
+      </div>
+      <div class="stat">
+        <div class="v">${toFa(unanswered)}</div>
+        <div class="l">بی‌پاسخ</div>
+      </div>
+    </div>
+    <div class="hint">
+      گزینه‌های سبز، پاسخ صحیح و گزینه‌های قرمز، پاسخ نادرست شما را نشان می‌دهند.
+      درصد کسب‌شده: <strong>${toFa(percentage)}٪</strong>
+    </div>
+  `;
+  resultBox.style.display = 'block';
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      const ring = document.getElementById('ringFg');
+      if (ring) ring.style.strokeDashoffset = offset;
+    });
+  });
+
+  submitBtn.textContent = 'آزمون مجدد';
+  submitBtn.classList.add('reset');
+  submitBtn.onclick = resetQuiz;
+
+  resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+/* ============ شروع دوباره ============ */
+function resetQuiz() {
+  resultBox.style.display = 'none';
+  resultBox.innerHTML = '';
+  render();
+  submitBtn.textContent = 'مشاهده نتیجه و تصحیح آزمون';
+  submitBtn.classList.remove('reset');
+  submitBtn.onclick = grade;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============ راه‌اندازی ============ */
+render();
+submitBtn.onclick = grade;
+</script>
+
+</body>
+</html>
